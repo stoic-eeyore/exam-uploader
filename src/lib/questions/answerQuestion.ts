@@ -433,7 +433,7 @@ ${JSON.stringify(input, null, 2)}
       typeof answer.notes !== 'string'
     ) {
       console.warn(
-        `[answer-questions] Invalid or incomplete response for question ${answer.questionNumber}`,
+       $`[answer-questions] Invalid or incomplete response for question ${answer.questionNumber}`, answer
       )
       continue
     }
