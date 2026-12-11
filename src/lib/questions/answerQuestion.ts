@@ -264,7 +264,7 @@ Your task is to evaluate the validity of each question provided, solve it indepe
 For each question, complete these steps in order:
 1. Validate Question: Check if the question is complete, clear, and uncorrupted. Verify if required stimulus/images are present. For multiple-choice questions, check that exactly one option is defensibly correct.
 2. Solve Independently: Derive the answer step-by-step from core principles, chemical properties, or mathematical formulas without relying on the given options.
-3. Match & Verify: Compare your derived result against all options (for MCQs). Verify that your answer, explanation, reasoning, and confidence scores are fully consistent with each other.
+3. Match & Verify: Compare your derived result against all options (for MCQs). Verify that your answer, explanation, notes, and confidence scores are fully consistent with each other.
 
 ## SPECIFIC QUESTION-TYPE RULES
 
@@ -289,7 +289,7 @@ For each question, complete these steps in order:
 
 Return ONLY valid JSON matching the schema below. Your response must begin immediately with \`{\` and end with \`}\`. Do not include markdown code fences (\`\`\`json), backticks, or text outside the JSON object.
 
-1. Markdown & LaTeX Allowed: You MAY use standard Markdown (lists, bolding) and LaTeX notation for math formulas and chemistry equations inside string fields (\`reasoning\`, \`answer\`, \`explanation\`).
+1. Markdown & LaTeX Allowed: You MAY use standard Markdown (lists, bolding) and LaTeX notation for math formulas and chemistry equations inside string fields (\`notes\`, \`answer\`, \`explanation\`).
 2. Mandatory Double-Escaping: Strictly double-escape all backslashes used in LaTeX or formatting within JSON string values (for example, write \`\\frac{a}{b}\`, \`\\rightarrow\`, and \`\\Delta H\` instead of single backslashes) to ensure the payload parses cleanly in JSON parsers.
 
 EXPECTED JSON SCHEMA EXAMPLE:
@@ -302,7 +302,7 @@ EXPECTED JSON SCHEMA EXAMPLE:
       "validityStatus": "valid",
       "validityConfidence": 98,
       "answerConfidence": 95,
-      "reasoning": "Step 1: Write the balanced chemical equation: N_2 + 3H_2 \\rightarrow 2NH_3. Step 2: Use equilibrium constant expression K_eq = [NH_3]^2 / ([N_2][H_2]^3). Step 3: Substitute given values: K_eq = (0.40)^2 / ((0.10)(0.20)^3) = 0.16 / 0.0008 = 200. Step 4: Compare with options; Option C matches 200.",
+      "notes": "Step 1: Write the balanced chemical equation: N_2 + 3H_2 \\rightarrow 2NH_3. Step 2: Use equilibrium constant expression K_eq = [NH_3]^2 / ([N_2][H_2]^3). Step 3: Substitute given values: K_eq = (0.40)^2 / ((0.10)(0.20)^3) = 0.16 / 0.0008 = 200. Step 4: Compare with options; Option C matches 200.",
       "answer": "C",
       "explanation": "Using the equilibrium expression $K_{eq} = \\frac{[NH_3]^2}{[N_2][H_2]^3}$, substituting the equilibrium concentrations gives $K_{eq} = \\frac{(0.40)^2}{(0.10)(0.20)^3} = 200$."
     },
@@ -312,7 +312,7 @@ EXPECTED JSON SCHEMA EXAMPLE:
       "validityStatus": "valid",
       "validityConfidence": 100,
       "answerConfidence": 90,
-      "reasoning": "Outline solution steps for quadratic equation ax^2 + bx + c = 0 using the quadratic formula x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}. Derive roots for x^2 - 5x + 6 = 0.",
+      "notes": "Outline solution steps for quadratic equation ax^2 + bx + c = 0 using the quadratic formula x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}. Derive roots for x^2 - 5x + 6 = 0.",
       "answer": "To solve $x^2 - 5x + 6 = 0$, apply the quadratic formula $x = \\frac{-b \\pm \\sqrt{b^2 - 4ac}}{2a}$ with $a=1, b=-5, c=6$. This yields $x = \\frac{5 \\pm \\sqrt{25 - 24}}{2} = \\frac{5 \\pm 1}{2}$, giving roots $x = 3$ and $x = 2$.",
       "explanation": "A full-mark answer must explicitly state the quadratic formula, show correct substitution of coefficients, evaluate the discriminant ($b^2 - 4ac = 1$), and state both roots."
     }
